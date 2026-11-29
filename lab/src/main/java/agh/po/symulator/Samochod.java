@@ -24,9 +24,21 @@ public class Samochod {
         stanWlaczenia = true;
         silnik.uruchom();
     }
+
     public void wylacz(){
         stanWlaczenia = false;
         silnik.zatrzymaj();
         skrzynia.aktualnyBieg = 0;
+    }
+
+    public double getAktualnaPredkosc(){
+        double A = 0.05;  // stala proporcjonlanosci
+        double v = A * silnik.getObroty() * skrzynia.getAktualnePrzelozenie();
+        return  Math.min(v, predkoscMax);
+    }
+
+    public void wykonajKrok(double dt, Pozycja cel){
+        double v = getAktualnaPredkosc();
+        aktualnaPozycja.przemiesc(dt, v, cel);
     }
 }

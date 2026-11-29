@@ -9,16 +9,35 @@ public class SkrzyniaBiegow extends Komponent{
         super(producent, model);
         this.iloscBiegow = iloscBiegow;
         this.sprzeglo = sprzeglo;
+        this.aktualnyBieg = 0;
     }
 
-    public void zwiekszBieg(){
+    public void zwiekszBieg() throws Exception{
+        if(sprzeglo == null || !sprzeglo.stanSprzegla){
+            throw new Exception("Nie mozna zwiekszyc biegu bez wcisnietego sprzegla!");
+        }
         if(aktualnyBieg < iloscBiegow ){
             aktualnyBieg++;
         }
     }
-    public void zmniejszBieg(){
+
+    public void zmniejszBieg() throws Exception{
+        if(sprzeglo == null || !sprzeglo.stanSprzegla){
+            throw new Exception("Nie mozna zmniejszyc biegu bez wcisnietego sprzegla!");
+        }
         if(aktualnyBieg > 0){
             aktualnyBieg--;
         }
+    }
+
+    public int getAktualnyBieg(){
+        return aktualnyBieg;
+    }
+
+    public double getAktualnePrzelozenie(){
+        if(aktualnyBieg == 0){
+            return 0.0;
+        }
+        return aktualnyBieg * 0.2;
     }
 }
