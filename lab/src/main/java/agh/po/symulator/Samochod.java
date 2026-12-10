@@ -41,4 +41,25 @@ public class Samochod {
         double v = getAktualnaPredkosc();
         aktualnaPozycja.przemiesc(dt, v, cel);
     }
+
+    public Silnik getSilnik(){
+        return silnik;
+    }
+
+    public SkrzyniaBiegow getSkrzynia(){
+        return skrzynia;
+    }
+
+    public String getModel(){
+        return model;
+    }
+
+    public String getNrRejest(){
+        return nrRejest;
+    }
+
+    public Pozycja getPozycja(){
+        return aktualnaPozycja;
+    }
+
 }

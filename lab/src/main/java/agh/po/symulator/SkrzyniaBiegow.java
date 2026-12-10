@@ -40,4 +40,8 @@ public class SkrzyniaBiegow extends Komponent{
         }
         return aktualnyBieg * 0.2;
     }
+
+    public Sprzeglo getSprzeglo(){
+        return sprzeglo;
+    }
 }
