@@ -1,7 +1,10 @@
 package agh.po.symulatorgui;
 
 import agh.po.symulator.*;
+import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
+import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.TextField;
@@ -49,19 +52,50 @@ public class SamochodController {
     @FXML private Pane mapaPane;
     @FXML private ImageView carImageView;
 
-    private Samochod samochod = new Samochod(
-            new Silnik("BMW", "M54", 6500),
-            new SkrzyniaBiegow("ZF", "6HP", 6, new Sprzeglo("Sachs", "Standard")),
-            new Pozycja(0, 0),
-            "KR 12345", "BMW E46", 230.0
-    );
+    private ObservableList<Samochod> samochody = FXCollections.observableArrayList();
+    private Samochod samochod;
 
     @FXML
     public void initialize() {
+        samochody.add(new Samochod(
+                new Silnik("BMW", "M54", 6500),
+                new SkrzyniaBiegow("ZF", "6HP", 6, new Sprzeglo("Sachs", "Standard")),
+                new Pozycja(0, 0),
+                "KR 12345", "BMW E46", 230.0
+        ));
+
+        samochody.add(new Samochod(
+                new Silnik("Audi", "2.0 TFSI", 7000),
+                new SkrzyniaBiegow("VAG", "DSG", 7, new Sprzeglo("LuK", "Sport")),
+                new Pozycja(0, 0),
+                "KR 67890", "Audi A4", 240.0
+        ));
+
+        samochody.add(new Samochod(
+                new Silnik("Fiat", "1.2 Fire", 5500),
+                new SkrzyniaBiegow("Fiat", "C514", 5, new Sprzeglo("Valeo", "Standard")),
+                new Pozycja(0, 0),
+                "KRA 11223", "Fiat Panda", 165.0
+        ));
+
+        samochodComboBox.setItems(samochody);
+        samochodComboBox.getSelectionModel().selectFirst();
+        samochod = samochodComboBox.getSelectionModel().getSelectedItem();
+
+        samochodComboBox.setOnAction(event -> {
+            samochod = samochodComboBox.getSelectionModel().getSelectedItem();
+            refresh();
+        });
+
         refresh();
     }
 
     private void refresh() {
+        if (samochod == null) {
+            wyczyscPola();
+            return;
+        }
+
         // 1. Dane główne samochodu
         modelTextField.setText(samochod.getModel());
         nrRejestracyjnyTextField.setText(samochod.getNrRejest());
@@ -94,59 +128,103 @@ public class SamochodController {
         wagaField.setText("-");
     }
 
+    private void wyczyscPola() {
+        modelTextField.clear();
+        nrRejestracyjnyTextField.clear();
+        wagaTextField.clear();
+        predkoscTextField.clear();
+        skrzyniaNazwaTextField.clear();
+        skrzyniaCenaTextField.clear();
+        skrzyniaWagaTextField.clear();
+        biegTextField.clear();
+        silnikNazwaTextField.clear();
+        silnikCenaTextField.clear();
+        silnikWagaTextField.clear();
+        obrotyTextField.clear();
+        sprzegloNazwaTextField.clear();
+        sprzegloCenaTextField.clear();
+        sprzegloWagaTextField.clear();
+        stanSprzeglaTextField.clear();
+    }
+
     @FXML
     private void onWlaczButton() {
+        if (samochod == null) return;
         samochod.wlacz();
         refresh();
     }
 
     @FXML
     private void onWylaczButton() {
+        if (samochod == null) return;
         samochod.wylacz();
         refresh();
     }
 
     @FXML
     private void onZwiekszBiegButton() {
+        if (samochod == null) return;
         try {
             samochod.getSkrzynia().zwiekszBieg();
         } catch (Exception e) {
-            System.out.println("Błąd zmiany biegu: " + e.getMessage());
+            pokazBlad(e.getMessage());
         }
         refresh();
     }
 
     @FXML
     private void onZmniejszBiegButton() {
+        if (samochod == null) return;
         try {
             samochod.getSkrzynia().zmniejszBieg();
         } catch (Exception e) {
-            System.out.println("Błąd zmiany biegu: " + e.getMessage());
+            pokazBlad(e.getMessage());
         }
         refresh();
     }
 
     @FXML
     private void onDodajGazuButton() {
+        if (samochod == null) return;
         samochod.getSilnik().zwiekszObroty(300);
         refresh();
     }
 
     @FXML
     private void onUjmijGazuButton() {
+        if (samochod == null) return;
         samochod.getSilnik().zmniejszObroty(300);
         refresh();
     }
 
     @FXML
     private void onNacisnijSprzegloButton() {
+        if (samochod == null) return;
         samochod.getSkrzynia().getSprzeglo().wcisnij();
         refresh();
     }
 
     @FXML
     private void onZwolnijSprzegloButton() {
+        if (samochod == null) return;
         samochod.getSkrzynia().getSprzeglo().zwolnij();
         refresh();
+    }
+
+    @FXML
+    private void onUsunButton() {
+        if (samochod == null) return;
+        samochody.remove(samochod);
+        samochodComboBox.getSelectionModel().selectFirst();
+        samochod = samochodComboBox.getSelectionModel().getSelectedItem();
+        refresh();
+    }
+
+    private void pokazBlad(String wiadomosc) {
+        Alert alert = new Alert(Alert.AlertType.ERROR);
+        alert.setTitle("Błąd");
+        alert.setHeaderText(null);
+        alert.setContentText(wiadomosc);
+        alert.showAndWait();
     }
 }

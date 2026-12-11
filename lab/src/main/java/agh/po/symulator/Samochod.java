@@ -62,4 +62,7 @@ public class Samochod {
         return aktualnaPozycja;
     }
 
+    public String toString() {
+        return model + " (" + nrRejest + ")";
+    }
 }
